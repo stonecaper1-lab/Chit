@@ -1,4 +1,4 @@
-package io.github.stonecaper1lab.chit.ui
+package io.github.stonecaper1lab.chit.ui.components
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
@@ -10,6 +10,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -37,7 +38,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.stonecaper1lab.chit.data.Note
+import io.github.stonecaper1lab.chit.data.db.Note
 
 val noteColors = listOf<Color?>(
     null, Color(0xFFE57373), Color(0xFFFFB74D), Color(0xFFFFF176),
@@ -158,5 +159,27 @@ fun NoteCard(
             }
             footer()
         }
+    }
+}
+
+@Composable
+fun SectionTitle(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 32.dp, top = 24.dp, bottom = 8.dp),
+    )
+}
+
+/** Grouped, rounded container: the expressive take on a settings section. */
+@Composable
+fun Group(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+    ) {
+        Column(Modifier.padding(vertical = 8.dp), content = content)
     }
 }

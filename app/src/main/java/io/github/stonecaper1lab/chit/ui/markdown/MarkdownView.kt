@@ -1,4 +1,4 @@
-package io.github.stonecaper1lab.chit.ui
+package io.github.stonecaper1lab.chit.ui.markdown
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

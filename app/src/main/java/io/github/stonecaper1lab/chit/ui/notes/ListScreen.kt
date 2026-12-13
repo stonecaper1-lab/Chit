@@ -1,4 +1,4 @@
-package io.github.stonecaper1lab.chit.ui
+package io.github.stonecaper1lab.chit.ui.notes
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -6,9 +6,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -35,6 +38,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.stonecaper1lab.chit.ui.NotesViewModel
+import io.github.stonecaper1lab.chit.ui.Screen
+import io.github.stonecaper1lab.chit.ui.components.ActionButton
+import io.github.stonecaper1lab.chit.ui.components.AppMark
+import io.github.stonecaper1lab.chit.ui.components.Header
+import io.github.stonecaper1lab.chit.ui.components.NoteCard
 
 enum class Kind { NOTES, ARCHIVE, TRASH }
 
@@ -122,6 +131,10 @@ fun ListScreen(vm: NotesViewModel, kind: Kind) {
                                     text = { Text("Settings") },
                                     onClick = { menu = false; vm.go(Screen.Settings) },
                                 )
+                                DropdownMenuItem(
+                                    text = { Text("About") },
+                                    onClick = { menu = false; vm.go(Screen.About) },
+                                )
                             }
                         }
                     }
@@ -137,7 +150,15 @@ fun ListScreen(vm: NotesViewModel, kind: Kind) {
             }
 
             if (notes.isEmpty()) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(emptyText) }
+                Column(
+                    Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    AppMark(Modifier.size(88.dp))
+                    Spacer(Modifier.height(16.dp))
+                    Text(emptyText, style = MaterialTheme.typography.titleMedium)
+                }
             } else {
                 LazyColumn(
                     contentPadding = PaddingValues(16.dp, 4.dp, 16.dp, 128.dp),

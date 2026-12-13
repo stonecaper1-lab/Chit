@@ -1,7 +1,11 @@
-package io.github.stonecaper1lab.chit.data
+package io.github.stonecaper1lab.chit.data.backup
 
 import android.content.ContentResolver
 import android.net.Uri
+import io.github.stonecaper1lab.chit.data.db.Note
+import io.github.stonecaper1lab.chit.data.db.NoteRepository
+import io.github.stonecaper1lab.chit.util.noteFileName
+import io.github.stonecaper1lab.chit.util.titleFromFileName
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.ByteArrayOutputStream

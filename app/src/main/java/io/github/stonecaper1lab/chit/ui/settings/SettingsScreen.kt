@@ -1,20 +1,19 @@
-package io.github.stonecaper1lab.chit.ui
+package io.github.stonecaper1lab.chit.ui.settings
 
 import android.Manifest
 import android.app.KeyguardManager
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -31,41 +30,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import io.github.stonecaper1lab.chit.ui.NotesViewModel
+import io.github.stonecaper1lab.chit.ui.Screen
+import io.github.stonecaper1lab.chit.ui.components.Group
+import io.github.stonecaper1lab.chit.ui.components.Header
+import io.github.stonecaper1lab.chit.ui.components.SectionTitle
 import java.time.LocalDate
-
-@Composable
-private fun SectionTitle(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 32.dp, top = 24.dp, bottom = 8.dp),
-    )
-}
-
-/** Grouped, rounded container: the expressive take on a settings section. */
-@Composable
-private fun Group(content: @Composable ColumnScope.() -> Unit) {
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-    ) {
-        Column(Modifier.padding(vertical = 8.dp), content = content)
-    }
-}
 
 @Composable
 fun SettingsScreen(vm: NotesViewModel) {
     BackHandler { vm.go(Screen.Notes) }
     val context = LocalContext.current
     val keyguard = remember { context.getSystemService(KeyguardManager::class.java) }
-    val version = remember {
-        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: ""
-    }
-    fun openUrl(url: String) {
-        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
-    }
 
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip"),
@@ -206,39 +182,13 @@ fun SettingsScreen(vm: NotesViewModel) {
 
             SectionTitle("About")
             Group {
-                Text(
-                    "Chit $version",
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(16.dp, 8.dp, 16.dp, 0.dp),
-                )
-                Text(
-                    "A tiny note-taking app that takes notes. Revolutionary, we know.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(16.dp, 4.dp, 16.dp, 8.dp),
-                )
-                Text(
-                    "• No ads, no trackers, no accounts, no \"engagement metrics\".\n" +
-                        "• Your notes live on this phone as plain Markdown you can export any time.\n" +
-                        "• The only network use is the optional update check, off by default.\n" +
-                        "• Free software under GPL-3.0-or-later. Read it, fork it, fix it.\n" +
-                        "• Built with AI assistance (Claude), then tested and published by a human.",
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                )
-                Row(
-                    Modifier.padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Button(onClick = { openUrl("https://github.com/stonecaper1-lab/Chit") }) {
-                        Text("Source code")
-                    }
-                    FilledTonalButton(onClick = { openUrl("https://github.com/stonecaper1-lab/Chit/issues") }) {
-                        Text("Report a bug")
-                    }
-                }
+                FilledTonalButton(
+                    onClick = { vm.go(Screen.About) },
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                ) { Text("About Chit") }
             }
 
-            Text("", modifier = Modifier.padding(24.dp))
+            Spacer(Modifier.height(32.dp))
         }
     }
 }

@@ -2,9 +2,9 @@ package io.github.stonecaper1lab.chit
 
 import android.app.Application
 import androidx.room.Room
-import io.github.stonecaper1lab.chit.data.ChitDatabase
-import io.github.stonecaper1lab.chit.data.NoteRepository
 import io.github.stonecaper1lab.chit.data.Prefs
+import io.github.stonecaper1lab.chit.data.db.ChitDatabase
+import io.github.stonecaper1lab.chit.data.db.NoteRepository
 import io.github.stonecaper1lab.chit.update.Updater
 
 /** Manual DI: no Hilt, to keep the APK tiny. */

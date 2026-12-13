@@ -1,8 +1,10 @@
-package io.github.stonecaper1lab.chit.data
+package io.github.stonecaper1lab.chit.data.backup
 
 import android.content.ContentResolver
 import android.net.Uri
 import android.provider.DocumentsContract
+import io.github.stonecaper1lab.chit.data.db.Note
+import io.github.stonecaper1lab.chit.util.noteFileName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

@@ -1,4 +1,5 @@
-package io.github.stonecaper1lab.chit.data
+package io.github.stonecaper1lab.chit.util
+
 
 fun slugify(s: String): String {
     val t = buildString {

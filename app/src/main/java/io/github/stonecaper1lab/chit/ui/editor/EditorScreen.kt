@@ -1,4 +1,4 @@
-package io.github.stonecaper1lab.chit.ui
+package io.github.stonecaper1lab.chit.ui.editor
 
 import android.content.Context
 import android.content.Intent
@@ -44,6 +44,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.github.stonecaper1lab.chit.ui.NotesViewModel
+import io.github.stonecaper1lab.chit.ui.components.ActionButton
+import io.github.stonecaper1lab.chit.ui.components.Header
+import io.github.stonecaper1lab.chit.ui.components.noteColorNames
+import io.github.stonecaper1lab.chit.ui.components.noteColors
+import io.github.stonecaper1lab.chit.ui.markdown.MarkdownView
 
 private fun share(context: Context, title: String, body: String) {
     val send = Intent(Intent.ACTION_SEND).apply {

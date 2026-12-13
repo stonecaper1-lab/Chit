@@ -1,5 +1,6 @@
-package io.github.stonecaper1lab.chit.data
+package io.github.stonecaper1lab.chit.data.db
 
+import io.github.stonecaper1lab.chit.util.escapeLike
 import kotlinx.coroutines.flow.Flow
 
 class NoteRepository(private val dao: NoteDao) {

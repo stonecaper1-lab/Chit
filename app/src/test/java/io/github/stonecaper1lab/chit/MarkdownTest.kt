@@ -1,8 +1,8 @@
 package io.github.stonecaper1lab.chit
 
-import io.github.stonecaper1lab.chit.ui.Block
-import io.github.stonecaper1lab.chit.ui.parseMarkdown
-import io.github.stonecaper1lab.chit.ui.toggleCheckLine
+import io.github.stonecaper1lab.chit.ui.markdown.Block
+import io.github.stonecaper1lab.chit.ui.markdown.parseMarkdown
+import io.github.stonecaper1lab.chit.ui.markdown.toggleCheckLine
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

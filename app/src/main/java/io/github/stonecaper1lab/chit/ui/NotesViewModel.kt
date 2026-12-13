@@ -13,9 +13,10 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.stonecaper1lab.chit.ChitApp
-import io.github.stonecaper1lab.chit.data.Backup
-import io.github.stonecaper1lab.chit.data.FolderMirror
-import io.github.stonecaper1lab.chit.data.Note
+import io.github.stonecaper1lab.chit.data.backup.Backup
+import io.github.stonecaper1lab.chit.data.backup.FolderMirror
+import io.github.stonecaper1lab.chit.data.db.Note
+import io.github.stonecaper1lab.chit.ui.markdown.toggleCheckLine
 import io.github.stonecaper1lab.chit.update.Updater
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -36,6 +37,7 @@ sealed interface Screen {
     data object Archive : Screen
     data object Trash : Screen
     data object Settings : Screen
+    data object About : Screen
     data class Editor(val id: Long) : Screen
 }
 

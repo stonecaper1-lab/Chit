@@ -1,4 +1,5 @@
-package io.github.stonecaper1lab.chit.ui
+package io.github.stonecaper1lab.chit.ui.markdown
+
 
 sealed interface Block {
     data class Heading(val level: Int, val text: String) : Block

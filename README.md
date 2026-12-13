@@ -1,22 +1,34 @@
 # Chit
 
-A tiny, free, open-source notes app for Android. Your thoughts stay on your device; Chit minds its own business.
+A tiny, free and open-source, ad-free note-taking app for Android.
 
-- No ads, trackers, or analytics
-- Notes stay on your device and export as plain Markdown
-- Optional update check is off by default
-- Supports checklists and Markdown
+- No ads, no trackers, no analytics
+- The only network use is an optional update check (off by default) that reads the latest GitHub release
+- Your notes stay on your device and export as plain Markdown
 
-Status: 0.9.4 (pre-release).
+Status: 0.9.5 (pre-release).
 
-## Website
+Built with AI assistance (Claude), then tested and published by a human.
 
-Visit the [Chit website](https://stonecaper1-lab.github.io/Chit/) for the short version. Its static site source lives in [`site/`](site/).
+Licence: GPL-3.0-or-later
 
-## Download
+## Project layout
 
-Get the latest Android APK from [GitHub Releases](https://github.com/stonecaper1-lab/Chit/releases/latest).
-
-## About
-
-Built with AI assistance (Claude), then tested and published by a human. Licensed under GPL-3.0-or-later.
+```
+app/src/main/java/io/github/stonecaper1lab/chit/
+  ChitApp.kt, MainActivity.kt
+  data/        Prefs
+    db/        Room: Note, NoteDao, ChitDatabase, NoteRepository
+    backup/    zip backup, one-way folder mirror
+  util/        text helpers
+  ui/          ChitRoot, NotesViewModel
+    components/ shared widgets, AppMark
+    markdown/   mini Markdown parser and renderer
+    notes/      list screen
+    editor/     editor screen
+    settings/   settings screen
+    about/      about screen
+    theme/      Material 3 theme
+  update/      opt-in update check and download
+  widget/      quick-add home screen widget
+```

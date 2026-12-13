@@ -1,5 +1,6 @@
 package io.github.stonecaper1lab.chit.update
 
+
 private const val TRUSTED_PREFIX = "https://github.com/stonecaper1-lab/Chit/releases/download/"
 
 fun parseVersion(s: String): List<Int> =

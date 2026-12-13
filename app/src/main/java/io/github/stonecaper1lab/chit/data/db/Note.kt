@@ -1,4 +1,4 @@
-package io.github.stonecaper1lab.chit.data
+package io.github.stonecaper1lab.chit.data.db
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

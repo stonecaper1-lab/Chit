@@ -1,9 +1,9 @@
 package io.github.stonecaper1lab.chit
 
-import io.github.stonecaper1lab.chit.data.escapeLike
-import io.github.stonecaper1lab.chit.data.noteFileName
-import io.github.stonecaper1lab.chit.data.slugify
-import io.github.stonecaper1lab.chit.data.titleFromFileName
+import io.github.stonecaper1lab.chit.util.escapeLike
+import io.github.stonecaper1lab.chit.util.noteFileName
+import io.github.stonecaper1lab.chit.util.slugify
+import io.github.stonecaper1lab.chit.util.titleFromFileName
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
